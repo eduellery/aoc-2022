@@ -7,10 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     name: Run eslint
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '19.x'
+          node-version: '24.x'
       - run: yarn
       - run: yarn eslint .
   jest:
@@ -19,8 +19,8 @@ jobs:
     needs: [lint]
     steps:
       - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v7
         with:
-          node-version: '19.x'
+          node-version: '24.x'
       - run: yarn
       - run: yarn test
